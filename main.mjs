@@ -9,7 +9,8 @@
 // (acc * 100 stays far below 2^53, so every step is exact). The rearranged
 // number is body * 10^6 + head, and 10^6 mod 97 = 27. A line that is already
 // invalid (bad head, bad byte, or a 35th character) skips straight to its
-// newline with indexOf instead of scanning the rest.
+// newline with indexOf instead of scanning the rest. Check digits 00, 01
+// and 99 are accepted like any others; no country list is consulted.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const TAB = new Int8Array(256).fill(-2);
